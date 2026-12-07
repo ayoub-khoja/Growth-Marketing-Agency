@@ -4,20 +4,18 @@
  *    Remplacez-les par les vrais résultats et les vrais avis de vos clients avant la mise en ligne.
  */
 
-export const heroStats = [
-  { value: "7", label: "pôles d'expertise" },
-  { value: "+120", label: "campagnes lancées" },
-  { value: "x3,8", label: "ROAS moyen" },
-];
+/**
+ * Haut de page.
+ * ➜ Pour mettre une photo de shooting en fond, déposez-la dans public/ (ex. public/hero.jpg)
+ *    et renseignez image: "/hero.jpg". Sans image, un dégradé aux couleurs de growth s'affiche.
+ */
+export const hero: { image?: string } = {};
 
-/** Phrases signature qui défilent sous le haut de page */
-export const slogans = [
-  "Growth. Beyond visibility.",
-  "Think bold. Create impact. Drive growth.",
-  "We build brands that move people.",
-  "Creativity with a purpose. Strategy with impact.",
-  "More than marketing. A growth mindset.",
-  "Make your brand impossible to ignore.",
+export const heroStats = [
+  { value: "20+", label: "clients accompagnés" },
+  { value: "+120", label: "campagnes lancées" },
+  { value: "7", label: "pôles d'expertise" },
+  { value: "2", label: "marchés : Tunisie & international" },
 ];
 
 /** Présentation officielle de l'agence */
@@ -30,15 +28,6 @@ export const manifesto = {
   ],
   signature: "We don't just market brands. We build their next chapter.",
 };
-
-export type PillarIcon = "gem" | "palette" | "chart" | "cpu";
-
-export const pillars: { icon: PillarIcon; title: string; subtitle: string; text: string }[] = [
-  { icon: "gem", title: "Strategy", subtitle: "Stratégie", text: "Branding, positionnement, études de marché, conseil." },
-  { icon: "palette", title: "Creativity", subtitle: "Créativité", text: "Direction artistique, photographie, vidéo, design." },
-  { icon: "chart", title: "Performance", subtitle: "Performance", text: "Media buying, SEO, analytics, optimisation des conversions." },
-  { icon: "cpu", title: "Technology", subtitle: "Technologie", text: "Sites web, e-commerce, CRM, automatisation." },
-];
 
 /** Les 7 pôles d'expertise */
 export const services: { title: string; text: string; points: string[] }[] = [
@@ -156,66 +145,79 @@ export const divisions = [
   },
 ];
 
-/** Offres packagées */
-export const offers = [
-  { name: "Brand Launch", content: ["Branding", "Identité visuelle", "Stratégie de lancement"], for: "Lancer une nouvelle marque" },
-  { name: "Digital Presence", content: ["Social media", "Création de contenu", "Community management"], for: "Exister et engager en ligne" },
-  { name: "Growth Performance", content: ["Meta Ads", "Google Ads", "Tracking", "Reporting"], for: "Générer des ventes et des leads", featured: true },
-  { name: "E-commerce Growth", content: ["Site web", "SEO", "Publicité", "Optimisation des conversions"], for: "Faire décoller une boutique en ligne" },
-  { name: "Creative Campaign", content: ["Concept", "Shooting", "Vidéos", "Campagne publicitaire"], for: "Marquer les esprits" },
-  { name: "Brand Transformation", content: ["Audit", "Repositionnement", "Branding", "Stratégie digitale"], for: "Réinventer une marque existante" },
-];
-
-export type ExtraIcon = "sparkles" | "package" | "mic" | "bot" | "orbit" | "briefcase";
-
-/** Services complémentaires qui différencient Growth */
-export const extras: { icon: ExtraIcon; title: string; text: string }[] = [
-  { icon: "sparkles", title: "Brand Experiences", text: "Événements, lancements de produits, activations de marque et expériences immersives." },
-  { icon: "package", title: "Packaging Design", text: "Packaging, étiquettes, supports imprimés et expérience unboxing." },
-  { icon: "mic", title: "Podcast & Personal Branding", text: "Production de podcasts, stratégie de personal branding et contenus pour dirigeants." },
-  { icon: "bot", title: "IA & Innovation marketing", text: "L'intelligence artificielle au service de la création, de l'analyse et de l'automatisation." },
-  { icon: "orbit", title: "Campagnes 360°", text: "Des campagnes intégrées : digital, influence, publicité et communication offline." },
-  { icon: "briefcase", title: "Communication corporate", text: "Présentations, profils d'entreprise, catalogues, brochures et communication B2B." },
-];
-
-export const caseStudies = [
+/** Les 4 offres (ordre demandé par le client) */
+export const offers: { name: string; for: string; text: string; content: string[]; featured?: boolean }[] = [
   {
-    sector: "Restauration",
-    client: "Restaurant gastronomique · Tunis",
-    title: "Des réservations qui affichent complet le week-end",
-    metric: "+180 %",
-    metricLabel: "de réservations en 3 mois",
-    tags: ["Meta Ads", "Reels", "Google Business"],
-    bars: [28, 34, 31, 46, 52, 61, 74, 88],
+    name: "Lancement de brand",
+    for: "Lancer une nouvelle marque",
+    text: "De l'idée à la mise sur le marché : une marque prête à exister, avec une identité forte et un plan de lancement.",
+    content: ["Naming & positionnement", "Identité visuelle & logo", "Charte graphique", "Stratégie de lancement"],
   },
   {
-    sector: "E-commerce",
-    client: "Marque de cosmétiques",
-    title: "Une boutique en ligne rentable dès le 2e mois",
-    metric: "x4,2",
-    metricLabel: "retour sur dépenses publicitaires",
-    tags: ["Meta Ads", "UGC", "Tracking"],
-    bars: [18, 22, 35, 41, 49, 63, 70, 92],
+    name: "Marketing digital",
+    for: "Exister, engager et vendre en ligne",
+    text: "Une présence digitale pilotée de bout en bout, du contenu jusqu'aux campagnes publicitaires.",
+    content: ["Social media & community management", "Création de contenu", "Meta Ads & Google Ads", "Reporting mensuel"],
+    featured: true,
   },
   {
-    sector: "Santé & beauté",
-    client: "Clinique esthétique · Sousse",
-    title: "Un flux régulier de demandes de rendez-vous",
-    metric: "320",
-    metricLabel: "leads qualifiés par mois",
-    tags: ["Lead ads", "Landing page", "WhatsApp"],
-    bars: [22, 30, 38, 36, 52, 58, 71, 80],
+    name: "Creative strategy",
+    for: "Des idées qui marquent les esprits",
+    text: "Des concepts de campagne et un storytelling qui donnent une voix et une direction claire à votre marque.",
+    content: ["Concepts de campagne", "Storytelling & ton de marque", "Planning éditorial", "Direction artistique"],
   },
   {
-    sector: "Immobilier",
-    client: "Promoteur immobilier · Les Berges du Lac",
-    title: "Des prospects moins chers et mieux ciblés",
-    metric: "−45 %",
-    metricLabel: "de coût par prospect",
-    tags: ["Google Ads", "Vidéo", "CRM"],
-    bars: [90, 82, 76, 70, 61, 55, 52, 48],
+    name: "Shooting artistique",
+    for: "Des images à la hauteur de votre marque",
+    text: "Des shootings photo et vidéo pensés comme des œuvres, pour vos réseaux, votre site et vos campagnes.",
+    content: ["Shooting produit & mode", "Direction artistique", "Vidéos & Reels", "Retouche & montage"],
   },
 ];
+
+/**
+ * Logos des clients (ancienne partie 6).
+ * ➜ Déposez chaque logo dans public/clients/ (PNG transparent ou SVG) et indiquez son chemin dans « logo ».
+ *    Tant qu'il n'y a pas de logo, le nom du client s'affiche à la place.
+ */
+export const clientLogos: { name: string; logo?: string }[] = [
+  { name: "Gloria Vector" },
+  { name: "Client 2" },
+  { name: "Client 3" },
+  { name: "Client 4" },
+  { name: "Client 5" },
+  { name: "Client 6" },
+];
+
+/**
+ * Exemples de réalisations : sites web et shootings.
+ * ➜ Déposez les photos de shooting dans public/realisations/ et indiquez leur chemin dans « image ».
+ *    Sans image, un emplacement « photo à ajouter » s'affiche.
+ */
+export const projects: { kind: string; client: string; title: string; image?: string; href?: string; wide?: boolean }[] = [
+  {
+    kind: "Design de site e-commerce",
+    client: "Gloria Vector",
+    title: "Boutique en ligne de chaussures femme & homme",
+    image: "/realisations/gloria-vector-site.jpg",
+    href: "https://gloriavector.com",
+    wide: true,
+  },
+  { kind: "Shooting artistique", client: "Nom du client", title: "Shooting produit" },
+  { kind: "Shooting artistique", client: "Nom du client", title: "Shooting mode" },
+  { kind: "Shooting artistique", client: "Nom du client", title: "Campagne visuelle" },
+];
+
+/**
+ * Le fondateur.
+ * ➜ Déposez la photo dans public/equipe/fondateur.jpg puis renseignez « photo: "/equipe/fondateur.jpg" ».
+ */
+export const founder: { name: string; role: string; photo?: string; quote: string } = {
+  name: "Hiba Ktari",
+  role: "CEO & Founder",
+  photo: "/equipe/fondateur.jpg",
+  quote:
+    "J'ai créé Growth pour offrir aux marques une agence qui allie vraie créativité et résultats mesurables. Chaque projet est pour nous une nouvelle histoire à écrire avec vous.",
+};
 
 export const steps = [
   { title: "Diagnostic", text: "Audit de la marque, du marché et de vos chiffres pour identifier les vrais leviers de croissance." },

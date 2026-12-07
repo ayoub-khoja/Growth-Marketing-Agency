@@ -1,85 +1,65 @@
 import { Button } from "@/components/ui/button";
-import { GrowthMark, Square } from "@/components/brand/mark";
-import { heroStats, pillars } from "@/content/home";
+import { hero } from "@/content/home";
 import { siteConfig } from "@/config/site";
 
+const words = ["Créativité", "Performance", "Croissance"];
+
+/** Grande bannière arrondie, à la manière de convergengroup.io (photo possible en fond). */
 export function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_30%,transparent_100%)]" />
-      <div aria-hidden className="absolute top-[-20%] right-[-10%] -z-10 size-[44rem] rounded-full bg-magenta-300/25 blur-[150px]" />
-      <div aria-hidden className="absolute bottom-[-35%] left-[-15%] -z-10 size-[34rem] rounded-full bg-sand blur-[110px]" />
+    <section id="top" className="pt-24 sm:pt-28">
+      <div className="mx-auto w-full max-w-[90rem] px-3 sm:px-5">
+        <div className="relative isolate flex min-h-[34rem] items-center overflow-hidden rounded-[1.75rem] bg-ink sm:min-h-[40rem]">
+          {hero.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={hero.image} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+          ) : null}
+          <div
+            aria-hidden
+            className={`absolute inset-0 -z-10 ${
+              hero.image
+                ? "bg-gradient-to-r from-ink/85 via-ink/55 to-ink/10"
+                : "bg-[linear-gradient(115deg,#15131a_0%,#2a1424_45%,#6c1c57_80%,#a62e86_105%)]"
+            }`}
+          />
 
-      <div className="container-x grid items-center gap-16 lg:grid-cols-[1.25fr_1fr]">
-        <div>
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-neutral-500 uppercase" data-reveal>
-            <Square className="size-2" />
-            Creative &amp; Strategic Growth Agency
-          </p>
-
-          <h1
-            className="mt-7 text-[3.3rem] leading-[0.95] text-balance sm:text-7xl lg:text-[6.2rem]"
-            data-reveal
-            style={{ ["--reveal-delay" as string]: "80ms" }}
-          >
-            Des marques qu&apos;on <em className="text-magenta-500">remarque</em>. Une croissance qu&apos;on mesure.
-          </h1>
-
-          <p
-            className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-neutral-600 sm:text-xl"
-            data-reveal
-            style={{ ["--reveal-delay" as string]: "160ms" }}
-          >
-            Branding, création, performance et technologie réunis sous un même toit, pour bâtir des marques fortes et
-            transformer leur visibilité en résultats commerciaux.
-          </p>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style={{ ["--reveal-delay" as string]: "240ms" }}>
-            <Button href="#contact">Parlons de votre marque</Button>
-            <Button href="#expertises" variant="ghost">
-              Découvrir nos expertises
-            </Button>
+          <div className="container-x py-20 text-white">
+            <p className="text-xs font-bold tracking-[0.24em] text-white/60 uppercase" data-reveal>
+              Creative &amp; Strategic Growth Agency · Tunis
+            </p>
+            <h1
+              className="mt-6 text-[2.9rem] leading-[1.05] sm:text-7xl lg:text-[5.4rem]"
+              data-reveal
+              style={{ ["--reveal-delay" as string]: "80ms" }}
+            >
+              Votre partenaire en
+              <span className="relative block h-[1.1em] overflow-hidden">
+                <span className="sr-only">{words.join(", ")}</span>
+                <span aria-hidden className="block animate-words">
+                  {[...words, words[0]].map((w, i) => (
+                    <span key={i} className="block h-[1.1em] bg-[linear-gradient(100deg,#f3cde6_0%,#e4467f_100%)] bg-clip-text text-transparent">
+                      {w}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            </h1>
+            <p
+              className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl"
+              data-reveal
+              style={{ ["--reveal-delay" as string]: "160ms" }}
+            >
+              Branding, création, shooting et marketing digital réunis sous un même toit. {siteConfig.tagline}
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style={{ ["--reveal-delay" as string]: "240ms" }}>
+              <Button href="#contact">Parlons de votre marque</Button>
+              <Button href="#offres" variant="light">
+                Voir nos offres
+              </Button>
+            </div>
           </div>
-
-          <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-black/10 pt-8" data-reveal style={{ ["--reveal-delay" as string]: "320ms" }}>
-            {heroStats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-4xl sm:text-5xl">{s.value}</dd>
-                <dd className="mt-1 text-xs leading-snug text-neutral-500 sm:text-sm">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-
-        <HeroCard />
       </div>
     </section>
-  );
-}
-
-/** Carte « Four pillars. One vision. » */
-function HeroCard() {
-  return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal style={{ ["--reveal-delay" as string]: "200ms" }}>
-      <div className="relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white shadow-[0_40px_90px_-40px_rgb(12_12_13/0.55)] sm:p-10">
-        <div aria-hidden className="absolute inset-0 bg-grid-light [mask-image:radial-gradient(ellipse_at_top_right,#000_10%,transparent_65%)]" />
-        <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-magenta-500/40 blur-[90px]" />
-        <GrowthMark className="relative h-16 text-white" title="growth" />
-        <p className="relative mt-8 text-xs tracking-[0.24em] text-white/50 uppercase">Four pillars. One vision.</p>
-        <p className="relative mt-3 font-display text-4xl leading-[1.05] sm:text-[2.7rem]">
-          Branding + Creativity + Technology + <em className="text-magenta-300">Performance</em>
-        </p>
-        <ul className="relative mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
-          {pillars.map((p) => (
-            <li key={p.title} className="bg-ink/90 p-4">
-              <p className="text-sm font-semibold">{p.title}</p>
-              <p className="mt-1 text-xs leading-snug text-white/50">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p className="mt-5 text-center font-display text-xl text-neutral-500 italic">{siteConfig.tagline}</p>
-    </div>
   );
 }

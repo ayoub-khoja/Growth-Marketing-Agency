@@ -62,7 +62,7 @@ export function ContactForm() {
   }
 
   const field =
-    "w-full rounded-2xl border border-black/10 bg-paper px-4 py-3.5 text-ink placeholder:text-neutral-400 transition-colors focus:border-magenta-500 focus:bg-white focus:ring-4 focus:ring-magenta-500/10 focus:outline-none";
+    "w-full rounded-2xl border border-black/10 bg-mist px-4 py-3.5 text-ink placeholder:text-neutral-400 transition-colors focus:border-magenta-500 focus:bg-white focus:ring-4 focus:ring-magenta-500/10 focus:outline-none";
 
   return (
     <form onSubmit={sendWhatsApp} className="space-y-5" noValidate>
@@ -128,7 +128,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-3 pt-2 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-magenta-500 px-6 py-4 font-semibold text-white transition-colors hover:bg-magenta-600"
+          className="inline-flex flex-1 items-center justify-center gap-2 bg-brand rounded-full px-6 py-4 font-semibold text-white transition hover:brightness-110"
         >
           <Send className="size-4" /> Envoyer sur WhatsApp
         </button>

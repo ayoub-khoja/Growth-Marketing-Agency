@@ -48,5 +48,6 @@ export const navLinks = [
   { href: "#expertises", label: "Expertises" },
   { href: "#offres", label: "Offres" },
   { href: "#realisations", label: "Réalisations" },
+  { href: "#fondateur", label: "Fondatrice" },
   { href: "#methode", label: "Méthode" },
 ] as const;

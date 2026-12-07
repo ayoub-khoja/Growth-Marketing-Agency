@@ -1,6 +1,5 @@
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { Square } from "@/components/brand/mark";
 import { ContactForm } from "./contact-form";
 
 export function Contact() {
@@ -11,19 +10,15 @@ export function Contact() {
     { icon: Clock, label: "Horaires", value: siteConfig.hours },
   ];
   return (
-    <section id="contact" className="relative isolate overflow-hidden py-24 sm:py-32">
-      <div aria-hidden className="absolute -bottom-40 left-1/2 -z-10 size-[50rem] -translate-x-1/2 rounded-full bg-magenta-300/25 blur-[160px]" />
-      <div className="container-x">
-        <div className="overflow-hidden rounded-[2rem] border border-black/8 bg-white shadow-[0_40px_100px_-40px_rgb(12_12_13/0.25)]">
+    <section id="contact" className="bg-mist py-24 sm:py-32">
+            <div className="container-x">
+        <div className="overflow-hidden rounded-2xl bg-white shadow-[0_40px_100px_-40px_rgb(21_19_26/0.3)]">
           <div className="grid lg:grid-cols-[1fr_1.25fr]">
-            <div className="relative bg-magenta-500 p-8 text-white sm:p-12 ">
-              <div aria-hidden className="absolute inset-0 bg-grid-light" />
-              <div className="relative">
-                <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-white/80 uppercase">
-                  <Square className="size-2 !bg-white" /> Contact
-                </p>
-                <h2 className="mt-5 text-5xl leading-[1] sm:text-6xl">
-                  Écrivons le prochain chapitre de votre marque.
+            <div className="relative bg-[linear-gradient(160deg,#2a1424_0%,#6c1c57_60%,#a62e86_100%)] p-8 text-white sm:p-12">
+                            <div className="relative">
+                <p className="text-xs font-bold tracking-[0.2em] text-magenta-200 uppercase">Contact</p>
+                <h2 className="mt-4 text-4xl leading-[1.08] sm:text-5xl">
+                  Vous voulez faire de Growth votre partenaire ?
                 </h2>
                 <p className="mt-5 text-lg text-white/85">
                   Réservez un premier échange de 30 minutes, gratuit et sans engagement. Vous repartez avec un diagnostic et des pistes concrètes.
@@ -50,7 +45,7 @@ export function Contact() {
               </div>
             </div>
             <div className="p-8 sm:p-12">
-              <h3 className="text-2xl font-semibold">Parlez-nous de votre projet</h3>
+              <h3 className="text-2xl">Parlez-nous de votre projet</h3>
               <p className="mt-2 mb-8 text-neutral-500">Réponse sous 24 h ouvrées.</p>
               <ContactForm />
             </div>

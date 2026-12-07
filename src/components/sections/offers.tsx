@@ -1,63 +1,56 @@
-import { ArrowUpRight } from "lucide-react";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Check } from "lucide-react";
+import { SectionHeading, Mark } from "@/components/ui/section-heading";
 import { offers } from "@/content/home";
+
+/** Teintes des cartes, à la manière des cartes « services » de convergengroup.io */
+const tints = [
+  "bg-[linear-gradient(160deg,#2a1424_0%,#6c1c57_100%)]",
+  "bg-[linear-gradient(160deg,#a62e86_0%,#e4467f_100%)]",
+  "bg-[linear-gradient(160deg,#3b1d3a_0%,#8a246f_100%)]",
+  "bg-[linear-gradient(160deg,#15131a_0%,#4a1b40_100%)]",
+];
 
 export function Offers() {
   return (
-    <section id="offres" className="border-y border-black/6 bg-sand/60 py-24 sm:py-32">
+    <section id="offres" className="py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          index="04"
-          eyebrow="Offres"
+          eyebrow="Nos offres"
           title={
             <>
-              Des offres complètes, <em className="text-magenta-500">pensées pour un objectif</em>
+              Quatre offres, <Mark>un seul objectif</Mark> : votre croissance
             </>
           }
-          text="Plutôt que d'acheter des prestations séparées, choisissez un accompagnement construit autour de votre besoin."
+          text="Choisissez l'accompagnement qui correspond à votre étape : lancer, développer, inspirer ou sublimer votre marque."
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2">
           {offers.map((o, i) => (
             <a
               key={o.name}
               href="#contact"
-              className={`group relative flex flex-col rounded-3xl p-8 transition-all duration-500 hover:-translate-y-1 ${
-                o.featured
-                  ? "bg-magenta-500 text-white shadow-[0_30px_60px_-25px_rgb(166_46_134/0.6)]"
-                  : "border border-black/8 bg-white hover:shadow-[0_30px_60px_-35px_rgb(12_12_13/0.3)]"
-              }`}
+              className={`group relative flex min-h-[25rem] flex-col justify-end overflow-hidden rounded-2xl p-8 text-white transition-transform duration-500 hover:-translate-y-1 sm:p-10 ${tints[i % tints.length]}`}
               data-reveal
-              style={{ ["--reveal-delay" as string]: `${(i % 3) * 90}ms` }}
+              style={{ ["--reveal-delay" as string]: `${(i % 2) * 90}ms` }}
             >
-              <div className="flex items-start justify-between">
-                <span className={`pr-4 text-xs leading-relaxed tracking-[0.2em] uppercase ${o.featured ? "text-white/70" : "text-neutral-500"}`}>
-                  {o.for}
-                </span>
-                <ArrowUpRight
-                  className={`size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                    o.featured ? "text-white" : "text-magenta-500"
-                  }`}
-                />
-              </div>
-              <p className="mt-10 font-display text-4xl">{o.name}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <span className="absolute top-8 left-8 rounded-md bg-white/15 px-3 py-1 text-[0.7rem] font-bold tracking-[0.18em] uppercase sm:left-10">
+                Offre {i + 1}
+                {o.featured ? " · la plus demandée" : ""}
+              </span>
+              <h3 className="text-3xl sm:text-4xl">{o.name}</h3>
+              <p className="mt-1 text-sm font-semibold text-white/70">{o.for}</p>
+              <p className="mt-4 max-w-md leading-relaxed text-white/85">{o.text}</p>
+              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                 {o.content.map((c) => (
-                  <li
-                    key={c}
-                    className={`rounded-full px-3 py-1 text-xs ${
-                      o.featured ? "bg-white/15 text-white" : "border border-black/10 text-neutral-600"
-                    }`}
-                  >
+                  <li key={c} className="flex items-start gap-2 text-sm text-white/90">
+                    <Check className="mt-0.5 size-4 shrink-0 text-magenta-200" />
                     {c}
                   </li>
                 ))}
               </ul>
-              {o.featured ? (
-                <span className="mt-6 self-start rounded-full bg-white px-3 py-1 text-xs font-semibold text-magenta-600">
-                  La plus demandée
-                </span>
-              ) : null}
+              <span className="mt-8 inline-flex self-start rounded-full bg-ink/80 px-6 py-3 text-sm font-semibold transition-colors group-hover:bg-white group-hover:text-ink">
+                Demander un devis
+              </span>
             </a>
           ))}
         </div>

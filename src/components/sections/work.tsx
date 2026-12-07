@@ -1,60 +1,90 @@
-import { SectionHeading } from "@/components/ui/section-heading";
-import { caseStudies } from "@/content/home";
+import { ArrowUpRight, Camera } from "lucide-react";
+import { SectionHeading, Mark } from "@/components/ui/section-heading";
+import { clientLogos, projects } from "@/content/home";
 
+/** Réalisations : logos clients + exemples (site Gloria Vector, shootings) */
 export function Work() {
+  const logos = [...clientLogos, ...clientLogos];
   return (
-    <section id="realisations" className="border-y border-black/6 bg-white py-24 sm:py-32">
+    <section id="realisations" className="py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          index="06"
           eyebrow="Réalisations"
-          title={<>Des résultats concrets, <em className="text-magenta-500">pas des promesses</em></>}
-          text="Quelques campagnes récentes et l'impact mesuré sur l'activité de nos clients."
+          title={
+            <>
+              Nos <Mark>clients</Mark> et nos créations
+            </>
+          }
+          text="Des marques qui nous font confiance, des sites que nous avons conçus et des shootings que nous avons réalisés."
         />
+      </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {caseStudies.map((c, i) => (
-            <article
-              key={c.title}
-              className="group relative overflow-hidden rounded-3xl border border-black/8 p-8 bg-paper transition-colors duration-500 hover:border-magenta-500/50 sm:p-10"
-              data-reveal
-              style={{ ["--reveal-delay" as string]: `${(i % 2) * 100}ms` }}
-            >
-              <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-magenta-500/0 blur-3xl transition-colors duration-700 group-hover:bg-magenta-400/20" />
-              <div className="relative flex items-center justify-between gap-4">
-                <span className="rounded-full bg-black/[0.05] px-3 py-1 text-xs font-medium text-neutral-700">{c.sector}</span>
-                <span className="text-xs text-neutral-500">{c.client}</span>
-              </div>
-
-              <div className="relative mt-10 flex items-end justify-between gap-6">
-                <div>
-                  <p className="font-display text-6xl text-ink sm:text-7xl">{c.metric}</p>
-                  <p className="mt-2 text-sm font-medium text-magenta-500">{c.metricLabel}</p>
-                </div>
-                <div aria-hidden className="flex h-24 items-end gap-1.5">
-                  {c.bars.map((h, j) => (
-                    <span
-                      key={j}
-                      className={`w-2.5 rounded-t-sm transition-all duration-700 ${
-                        j === c.bars.length - 1 ? "bg-magenta-500" : "bg-black/10 group-hover:bg-black/20"
-                      }`}
-                      style={{ height: `${h}%` }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <h3 className="relative mt-10 text-xl font-semibold text-balance sm:text-2xl">{c.title}</h3>
-              <ul className="relative mt-5 flex flex-wrap gap-2">
-                {c.tags.map((t) => (
-                  <li key={t} className="rounded-full border border-black/10 px-3 py-1 text-xs text-neutral-600">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+      {/* Bande de logos qui défile */}
+      <div className="mt-14 border-y border-black/6 py-8" data-reveal>
+        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+          <ul className="flex w-max animate-marquee items-center gap-6 pr-6">
+            {logos.map((c, i) => (
+              <li
+                key={i}
+                aria-hidden={i >= clientLogos.length}
+                className="flex h-20 w-48 shrink-0 items-center justify-center rounded-xl bg-mist px-6"
+              >
+                {c.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.logo} alt={c.name} className="max-h-12 w-auto object-contain grayscale transition hover:grayscale-0" />
+                ) : (
+                  <span className="text-center text-sm font-bold tracking-wide text-neutral-400 uppercase">{c.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      <div className="container-x mt-14 grid gap-5 md:grid-cols-3">
+        {projects.map((p, i) => {
+          const inner = (
+            <>
+              <div className={`relative overflow-hidden bg-mist ${p.wide ? "aspect-[16/9] md:aspect-[2.2/1]" : "aspect-[4/5]"}`}>
+                {p.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.image}
+                    alt={`${p.kind} pour ${p.client}`}
+                    className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex size-full flex-col items-center justify-center gap-3 text-neutral-400">
+                    <Camera className="size-8" />
+                    <span className="text-sm font-semibold">Photo de shooting à ajouter</span>
+                  </div>
+                )}
+                <span className="absolute top-4 left-4 rounded-md bg-magenta-600 px-3 py-1 text-[0.68rem] font-bold tracking-[0.16em] text-white uppercase">
+                  {p.kind}
+                </span>
+              </div>
+              <div className="flex items-start justify-between gap-4 p-6">
+                <div>
+                  <p className="text-lg font-bold">{p.client}</p>
+                  <p className="mt-1 text-sm text-neutral-600">{p.title}</p>
+                </div>
+                {p.href ? <ArrowUpRight className="size-5 shrink-0 text-magenta-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /> : null}
+              </div>
+            </>
+          );
+          const cls = `group min-w-0 overflow-hidden rounded-2xl bg-white ring-1 ring-black/8 transition-shadow duration-500 hover:shadow-[0_30px_60px_-35px_rgb(21_19_26/0.35)] ${
+            p.wide ? "md:col-span-3" : ""
+          }`;
+          return p.href ? (
+            <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" className={cls} data-reveal>
+              {inner}
+            </a>
+          ) : (
+            <article key={i} className={cls} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 90}ms` }}>
+              {inner}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

@@ -1,32 +1,39 @@
-import { SectionHeading } from "@/components/ui/section-heading";
+import { SectionHeading, Mark } from "@/components/ui/section-heading";
 import { steps } from "@/content/home";
+
+const tints = [
+  "bg-[linear-gradient(160deg,#15131a_0%,#3b1d3a_100%)]",
+  "bg-[linear-gradient(160deg,#2a1424_0%,#6c1c57_100%)]",
+  "bg-[linear-gradient(160deg,#6c1c57_0%,#a62e86_100%)]",
+  "bg-[linear-gradient(160deg,#a62e86_0%,#e4467f_100%)]",
+];
 
 export function Process() {
   return (
-    <section id="methode" className="border-y border-black/6 bg-sand/60 py-24 sm:py-32">
+    <section id="methode" className="py-24 sm:py-32">
       <div className="container-x">
         <SectionHeading
-          index="07"
           eyebrow="Méthode"
-          title={<>Une méthode claire, <em className="text-magenta-500">en 4 étapes</em></>}
+          title={
+            <>
+              Notre <Mark>méthode</Mark> en 4 étapes
+            </>
+          }
           text="Vous savez à chaque instant où on en est, ce qu'on fait et pourquoi."
         />
-        <ol className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="relative"
+              className={`flex min-h-[19rem] flex-col justify-end rounded-2xl p-7 text-white ${tints[i % tints.length]}`}
               data-reveal
               style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
             >
-              <div className="flex items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center bg-white font-display text-xl text-magenta-500 shadow-sm ring-1 ring-magenta-500/40">
-                  {i + 1}
-                </span>
-                {i < steps.length - 1 ? <span aria-hidden className="hidden h-px flex-1 bg-gradient-to-r from-magenta-500/60 to-magenta-500/5 lg:block" /> : null}
-              </div>
-              <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
-              <p className="mt-3 leading-relaxed text-neutral-600">{s.text}</p>
+              <span className="self-start rounded-md bg-white/15 px-3 py-1 text-[0.68rem] font-bold tracking-[0.18em] uppercase">
+                Étape {i + 1}
+              </span>
+              <h3 className="mt-4 text-3xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/80">{s.text}</p>
             </li>
           ))}
         </ol>

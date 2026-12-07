@@ -1,37 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* Couleurs de la marque growth */
-  --color-ink: #0c0c0d;
-  --color-paper: #f8f5ef; /* ivoire */
-  --color-sand: #efe7da; /* beige chaud */
-  --color-champagne: #c8a97e;
+  /* Couleurs de la marque growth (v4 : fond blanc, plus de beige) */
+  --color-ink: #15131a;
+  --color-paper: #ffffff;
+  --color-mist: #faf6fa; /* lilas très clair pour alterner les sections */
   --color-blush: #f8eef4;
-  --color-ink-900: #0c0c0d;
-  --color-ink-800: #131315;
-  --color-ink-700: #1b1b1e;
-  --color-ink-600: #26262a;
+  --color-ink-900: #15131a;
+  --color-ink-800: #1d1a24;
+  --color-ink-700: #27232f;
 
-  --color-magenta-200: #f0c6e3;
+  --color-magenta-100: #fbeaf5;
+  --color-magenta-200: #f3cde6;
   --color-magenta-300: #e199cc;
   --color-magenta-400: #cc5fac;
   --color-magenta-500: #a62e86;
   --color-magenta-600: #8a246f;
   --color-magenta-700: #6c1c57;
+  --color-rose-500: #e4467f;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --animate-marquee: marquee 38s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-words: words 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+  /* Fait défiler 3 mots : Créativité, Performance, Croissance */
+  @keyframes words {
+    0%, 28% { transform: translateY(0); }
+    33%, 61% { transform: translateY(-1.1em); }
+    66%, 94% { transform: translateY(-2.2em); }
+    100% { transform: translateY(-3.3em); }
   }
 }
 
@@ -49,13 +52,10 @@
     background: var(--color-magenta-500);
     color: #fff;
   }
-  h1, h2 {
+  h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-  }
-  h3 {
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -69,27 +69,20 @@
   }
 }
 
-/* Fond quadrillé discret */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Dégradé signature (boutons, mots en couleur) */
+@utility bg-brand {
+  background-image: linear-gradient(100deg, var(--color-magenta-500) 0%, var(--color-rose-500) 100%);
 }
-
-/* Quadrillage clair, pour les blocs foncés ou magenta */
-@utility bg-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
 @utility text-gradient {
-  background: linear-gradient(100deg, var(--color-magenta-600) 0%, var(--color-magenta-500) 45%, var(--color-magenta-400) 100%);
+  background: linear-gradient(100deg, var(--color-magenta-500) 0%, var(--color-rose-500) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+/* Petit surlignage sous un mot de titre */
+@utility mark-under {
+  background-image: linear-gradient(transparent 62%, var(--color-magenta-200) 62%, var(--color-magenta-200) 92%, transparent 92%);
+  padding-inline: 0.08em;
 }
 
 /* Apparition au défilement (activée seulement si JavaScript tourne) */
@@ -109,5 +102,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .animate-marquee, .animate-float { animation: none; }
+  .animate-marquee, .animate-words { animation: none; }
 }
